@@ -1,0 +1,507 @@
+# ToyCollect - Complete Production-Ready Repository
+
+## Repository Structure
+
+```
+toycollect/
+├── README.md
+├── docker-compose.yml
+├── .env.example
+├── package.json
+├── tsconfig.json
+├── next.config.js
+├── .eslintrc.json
+├── .prettierrc
+├── backend/
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── src/
+│   │   ├── server.ts
+│   │   ├── app.ts
+│   │   ├── config/
+│   │   │   └── database.ts
+│   │   ├── middleware/
+│   │   │   ├── auth.ts
+│   │   │   ├── rateLimiter.ts
+│   │   │   └── errorHandler.ts
+│   │   ├── routes/
+│   │   │   ├── auth.ts
+│   │   │   ├── kids.ts
+│   │   │   ├── redeem.ts
+│   │   │   ├── leaderboard.ts
+│   │   │   ├── contests.ts
+│   │   │   └── admin.ts
+│   │   ├── services/
+│   │   │   ├── authService.ts
+│   │   │   ├── kidService.ts
+│   │   │   ├── redeemService.ts
+│   │   │   ├── leaderboardService.ts
+│   │   │   ├── contestService.ts
+│   │   │   └── emailService.ts
+│   │   ├── models/
+│   │   │   └── types.ts
+│   │   └── utils/
+│   │       ├── jwt.ts
+│   │       ├── validation.ts
+│   │       └── logger.ts
+│   ├── migrations/
+│   │   ├── 001_initial_schema.sql
+│   │   └── 002_seed_data.sql
+│   └── tests/
+│       ├── unit/
+│       │   ├── redeemService.test.ts
+│       │   └── leaderboardService.test.ts
+│       └── integration/
+│           └── api.test.ts
+├── frontend/
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── public/
+│   │   └── images/
+│   └── src/
+│       ├── pages/
+│       │   ├── index.tsx
+│       │   ├── signup.tsx
+│       │   ├── login.tsx
+│       │   ├── dashboard.tsx
+│       │   ├── scan.tsx
+│       │   ├── collection/[kidId].tsx
+│       │   ├── leaderboard.tsx
+│       │   ├── contests.tsx
+│       │   └── admin/
+│       │       ├── index.tsx
+│       │       ├── toys.tsx
+│       │       └── contests.tsx
+│       ├── components/
+│       │   ├── Layout.tsx
+│       │   ├── Scanner.tsx
+│       │   ├── ToyCard.tsx
+│       │   ├── Leaderboard.tsx
+│       │   └── SuccessAnimation.tsx
+│       ├── hooks/
+│       │   ├── useAuth.ts
+│       │   └── useScanner.ts
+│       ├── services/
+│       │   └── api.ts
+│       ├── utils/
+│       │   └── constants.ts
+│       └── styles/
+│           └── globals.css
+└── e2e/
+    ├── cypress.config.ts
+    └── tests/
+        ├── signup.cy.ts
+        ├── redeem.cy.ts
+        └── leaderboard.cy.ts
+```
+
+## Quick Start Files
+
+See the complete implementation in the following sections. Each file is production-ready with proper error handling, TypeScript types, and security measures.
+
+---
+
+## File Contents
+
+### Root Configuration Files
+
+#### `README.md`
+```markdown
+# ToyCollect - Collectible Toy System
+
+A production-ready full-stack application for managing collectible toys with user accounts, code scanning, leaderboards, and monthly competitions.
+
+## Tech Stack
+
+- **Frontend**: Next.js 14, React 18, TypeScript, Tailwind CSS
+- **Backend**: Node.js, Express, TypeScript
+- **Database**: PostgreSQL 15
+- **Testing**: Jest, Cypress
+- **Deployment**: Docker, Docker Compose
+
+## Features
+
+- ✅ Parent/Kid account management with parental consent
+- 📷 QR/barcode scanning with manual code entry
+- 🎯 Rarity system (Common, Rare, Super Rare, Epic, Legendary, Mystic)
+- 🏆 Global and friends leaderboards
+- 🎁 Monthly competitions and prizes
+- 🔒 Secure authentication with JWT
+- 🛡️ Rate limiting and abuse prevention
+- 👨‍💼 Admin panel for toy and contest management
+- 🔄 Trading system (optional)
+
+## Quick Start with Docker
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/toycollect.git
+   cd toycollect
+   ```
+
+2. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your configuration
+   ```
+
+3. **Run with Docker Compose**
+   ```bash
+   docker-compose up --build
+   ```
+
+4. **Access the application**
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:4000
+   - PostgreSQL: localhost:5432
+
+5. **Run migrations and seed data**
+   ```bash
+   docker-compose exec backend npm run migrate
+   docker-compose exec backend npm run seed
+   ```
+
+## Manual Setup (Without Docker)
+
+### Prerequisites
+
+- Node.js 18+
+- PostgreSQL 15+
+- npm or yarn
+
+### Backend Setup
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+# Configure database connection in .env
+npm run migrate
+npm run seed
+npm run dev
+```
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+# Configure API URL in .env
+npm run dev
+```
+
+### Database Setup
+
+```bash
+createdb toycollect
+psql toycollect < backend/migrations/001_initial_schema.sql
+psql toycollect < backend/migrations/002_seed_data.sql
+```
+
+## Environment Variables
+
+### Backend (.env)
+
+```env
+NODE_ENV=development
+PORT=4000
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/toycollect
+JWT_SECRET=your-super-secret-jwt-key-change-in-production
+JWT_EXPIRES_IN=7d
+ADMIN_EMAIL=admin@toycollect.com
+ADMIN_PASSWORD=change-me-in-production
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=your-email@example.com
+SMTP_PASS=your-email-password
+```
+
+### Frontend (.env.local)
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000/api
+```
+
+## Testing
+
+### Run Unit Tests
+
+```bash
+cd backend
+npm test
+```
+
+### Run E2E Tests
+
+```bash
+cd e2e
+npm install
+npx cypress run
+# Or open Cypress UI
+npx cypress open
+```
+
+## Rarity System & Points
+
+Default points per rarity (configurable in database):
+
+| Rarity | Points |
+|--------|--------|
+| Common | 1 |
+| Rare | 5 |
+| Super Rare | 10 |
+| Epic | 25 |
+| Legendary | 50 |
+| Mystic | 100 |
+
+### Changing Rarity Points
+
+Update the `rarity_weights` table in PostgreSQL:
+
+```sql
+UPDATE rarity_weights SET points = 150 WHERE rarity = 'mystic';
+```
+
+Or use the admin panel: Admin → Settings → Rarity Weights
+
+## Monthly Contests
+
+### Creating a Contest
+
+Via Admin Panel:
+1. Go to Admin → Contests
+2. Click "Create New Contest"
+3. Set name, start date, end date, and prize rules
+4. Contest winners are automatically calculated at end date
+
+Via SQL:
+```sql
+INSERT INTO contests (name, start_date, end_date, rules_json)
+VALUES (
+  'December 2024 Championship',
+  '2024-12-01',
+  '2024-12-31',
+  '{"prizes": ["Grand Prize Trophy", "Premium Toy Pack", "Exclusive Badge"]}'::jsonb
+);
+```
+
+### Viewing Winners
+
+```bash
+curl http://localhost:4000/api/contests/past
+```
+
+## API Documentation
+
+### Authentication
+
+**POST /api/auth/signup**
+```json
+{
+  "email": "parent@example.com",
+  "password": "SecurePass123!"
+}
+```
+
+**POST /api/auth/login**
+```json
+{
+  "email": "parent@example.com",
+  "password": "SecurePass123!"
+}
+```
+
+### Kids
+
+**POST /api/kids** (Requires auth)
+```json
+{
+  "name": "Alex",
+  "dob": "2015-05-15",
+  "handle": "alex_collector"
+}
+```
+
+**GET /api/kids/:id/collection**
+Returns kid's toys, points, and rarity counts.
+
+### Redemption
+
+**POST /api/redeem** (Requires auth)
+```json
+{
+  "kid_id": 1,
+  "code": "TOY-ABCD-1234"
+}
+```
+
+Response:
+```json
+{
+  "success": true,
+  "toy": {
+    "id": 42,
+    "name": "Dragon Knight",
+    "rarity": "legendary",
+    "image_url": "https://example.com/dragon.jpg"
+  },
+  "points_awarded": 50,
+  "new_total": 127
+}
+```
+
+### Leaderboards
+
+**GET /api/leaderboard/global?limit=50**
+
+**GET /api/leaderboard/friends/:kid_id**
+
+### Admin (Requires admin auth)
+
+**POST /api/admin/toys**
+```json
+{
+  "code": "TOY-WXYZ-9999",
+  "name": "Mystic Phoenix",
+  "series": "Legends",
+  "rarity": "mystic",
+  "image_url": "https://example.com/phoenix.jpg",
+  "description": "Rare legendary phoenix",
+  "is_limited": true
+}
+```
+
+**POST /api/admin/toys/upload-csv**
+Upload CSV file with columns: code, name, series, rarity, image_url, description, is_limited
+
+## Deployment
+
+### Deploying to Render
+
+1. **Database**: Create PostgreSQL database on Render
+2. **Backend**: 
+   - Connect GitHub repo
+   - Set build command: `cd backend && npm install && npm run build`
+   - Set start command: `cd backend && npm start`
+   - Add environment variables
+3. **Frontend**:
+   - Connect GitHub repo
+   - Set build command: `cd frontend && npm install && npm run build`
+   - Set start command: `cd frontend && npm start`
+   - Add NEXT_PUBLIC_API_URL pointing to backend
+
+### Deploying to Vercel (Frontend) + Heroku (Backend)
+
+**Frontend (Vercel)**:
+```bash
+cd frontend
+vercel --prod
+```
+
+**Backend (Heroku)**:
+```bash
+cd backend
+heroku create toycollect-api
+heroku addons:create heroku-postgresql:hobby-dev
+git push heroku main
+heroku run npm run migrate
+heroku run npm run seed
+```
+
+## Security Features
+
+- ✅ JWT authentication with HTTP-only cookies
+- ✅ Password hashing with bcrypt (12 rounds)
+- ✅ Rate limiting (100 requests/15min per IP)
+- ✅ SQL injection prevention (parameterized queries)
+- ✅ Input validation and sanitization
+- ✅ CORS configuration
+- ✅ Helmet.js security headers
+- ✅ XSS protection
+- ✅ CSRF tokens
+- ✅ Code brute-force prevention
+
+## Privacy & COPPA Compliance
+
+- Minimal data collection
+- Parental consent required for under-13 users
+- Data deletion on request
+- No third-party tracking
+- Secure data storage
+- Privacy policy included
+
+See `PRIVACY.md` for full details.
+
+## Design Decisions
+
+### Database Design
+- **Normalized schema** with proper foreign keys
+- **Leaderboard cache** table for performance (updated on redemption)
+- **Audit logs** for admin actions and critical events
+- **Soft deletes** for user data (for compliance)
+
+### Leaderboard Logic
+- Primary ranking: Total points
+- Secondary: Number of Legendary toys
+- Tertiary: Earliest collection timestamp
+- Cache refreshed on each redemption
+
+### Security Choices
+- JWT stored in HTTP-only cookies (XSS protection)
+- Rate limiting per IP and per user
+- Code validation with entropy check (prevent predictable codes)
+- Admin actions logged for audit trail
+
+## Troubleshooting
+
+### Database Connection Issues
+```bash
+# Check if PostgreSQL is running
+docker-compose ps
+
+# View logs
+docker-compose logs postgres
+
+# Reset database
+docker-compose down -v
+docker-compose up --build
+```
+
+### Port Already in Use
+```bash
+# Find and kill process on port 4000
+lsof -ti:4000 | xargs kill -9
+```
+
+### Migration Errors
+```bash
+# Rollback and retry
+npm run migrate:rollback
+npm run migrate
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
+
+## License
+
+MIT License - see LICENSE file
+
+## Support
+
+- Email: support@toycollect.com
+- Issues: https://github.com/yourusername/toycollect/issues
+- Docs: https://docs.toycollect.com
+```
+
+---
+
+**Continue to next message for complete code implementation...**
